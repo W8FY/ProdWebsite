@@ -1,6 +1,6 @@
 # MeshCore on Stablepoint cPanel
 
-This runbook uses `meshcore-stage.w8fy.org` as the proposed hostname. It is not a confirmed DNS name. All changes below are for a separately approved staging launch. The local bundles contain source, public styling assets, and locked dependency manifests. They contain no credentials, databases, original export, or production records.
+The working staging hostname is `meshcore-stage.w8fy.org`. The instructions below cover new installations and maintenance of that separate application. See the [repository setup guide](../docs/meshcore-cpanel-setup.txt) for the working layout and access checks. The local bundles contain source, public styling assets, and locked dependency manifests. They contain no credentials, databases, original export, or production records.
 
 ## Hosting inventory and checks
 
@@ -30,7 +30,8 @@ Set these on the new application only. Leave `PORT` unset.
 |---|---|
 | `MESHCORE_MODE` | `staging` |
 | `MESHCORE_OWNER_EMAIL` | `ka8zge@w8fy.org` |
-| `MESHCORE_ORIGIN` | `https://meshcore-stage.w8fy.org` if approved. Match the actual hostname, with no path or trailing slash. |
+| `MESHCORE_ORIGIN` | `https://meshcore-stage.w8fy.org` with no path or trailing slash. |
+| `MESHCORE_PUBLIC_TRACKER` | `true` for the approved staging public tracker. See [PUBLIC-VIEW.md](PUBLIC-VIEW.md) for approval and access checks. |
 | `MESHCORE_DB` | `/home/vwarc/meshcore-stage-data/staging.sqlite` |
 | `MESHCORE_BUILT_SITE` | `/home/vwarc/meshcore-stage/hugo` |
 | `MESHCORE_AUTH_KEY` | Generate privately in the activated cPanel Terminal with `node -p "require('node:crypto').randomBytes(32).toString('hex')"`. Enter the 64 hex characters in cPanel. |

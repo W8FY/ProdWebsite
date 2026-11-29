@@ -1,0 +1,163 @@
+W8FY MeshCore cPanel setup
+Last verified 2026-11-29
+
+This repository is public, so this file is publicly readable on GitHub. It
+belongs in the repository root's docs/ directory. Keep it out of static/,
+public/, Hugo content, deploy bundles, and public links. Replace angle-bracket
+placeholders privately. Keep credentials, one-time codes, cookies, cPanel
+session URLs, databases, and private exports out of Git and shared output.
+
+Domain and folders
+------------------
+Public overview: https://meshcore-stage.w8fy.org/meshcore/
+Public tracker:  https://meshcore-stage.w8fy.org/meshcore/tracker/
+Owner workshop:  https://meshcore-stage.w8fy.org/meshcore/admin
+
+Use the account home shown in cPanel for <CPANEL_HOME>. The staging subdomain
+uses a dedicated document root.
+
+  <CPANEL_HOME>/meshcore-stage-web          Staging document root
+  <CPANEL_HOME>/meshcore-stage              Private staging files, mode 0700
+  <CPANEL_HOME>/meshcore-stage/meshcore     Passenger application root
+  <CPANEL_HOME>/meshcore-stage/hugo         Private Hugo overview and shell
+  <CPANEL_HOME>/meshcore-stage/swap-shop    Staging dependency manifests
+  <CPANEL_HOME>/meshcore-stage-data         Private data and logs, mode 0700
+  <CPANEL_HOME>/meshcore-stage-data/backups  Private SQLite backups
+
+The staging swap-shop directory holds the locked npm dependencies shared by
+MeshCore. The live Swap Shop uses a separate application and data directory.
+The W8FY FTP deployment targets /public_html/. Keep staging outside that tree.
+
+In Domains, verify the staging document root. In SSL/TLS Status, confirm
+AutoSSL covers the staging hostname and enable the HTTPS redirect for that
+hostname. Use the provider-confirmed DNS target when creating or repairing the
+staging DNS record.
+
+Passenger and uploads
+---------------------
+In Setup Node.js App, select the staging application. The verified Node.js
+version was 24.22.3. Use Node 24.x at least 24.15. Set Application mode to
+Production, Application root to meshcore-stage/meshcore, Application URL to
+the staging hostname with path /meshcore, and Startup file to app.cjs.
+Set an optional Passenger log path to a file under meshcore-stage-data.
+Leave PORT unset. Passenger manages the listener.
+
+For a fresh setup, extract the private bundle into meshcore-stage. It contains
+MeshCore runtime files, the private Hugo build, and the two locked dependency
+manifests. Extract only the public asset bundle into meshcore-stage-web.
+That bundle contains shared CSS and images, the staging landing page, and
+robots.txt. Keep the overview, _meshcore-shell.html, app files, and database
+out of the document root. Keep transfer ZIPs in private storage after use.
+
+Build the private Hugo pages with --buildDrafts and a base URL of
+https://meshcore-stage.w8fy.org/. The private Hugo directory must include
+meshcore/index.html, the MeshCore CSS and menu module, and _meshcore-shell.html.
+Package only the intended staging files from the draft output.
+
+In Terminal, activate the environment using the command shown on the staging
+Node.js application page. Run these commands with the actual account home.
+The npm prefix is the staging dependency folder.
+
+  umask 077
+  cd "<CPANEL_HOME>/meshcore-stage"
+  node --version
+  npm ci --omit=dev --prefix ./swap-shop
+  (cd swap-shop && node -e "require('node:sqlite'); require('sharp'); require('nodemailer')")
+
+Application environment
+-----------------------
+Enter the following in the staging application's environment settings. Use
+full paths in the panel. The angle-bracket notation below is for illustration.
+
+  MESHCORE_MODE=staging
+  MESHCORE_ORIGIN=https://meshcore-stage.w8fy.org
+  MESHCORE_OWNER_EMAIL=<APPROVED_OWNER_EMAIL>
+  MESHCORE_DB=<CPANEL_HOME>/meshcore-stage-data/staging.sqlite
+  MESHCORE_BUILT_SITE=<CPANEL_HOME>/meshcore-stage/hugo
+  MESHCORE_PUBLIC_TRACKER=true
+  MESHCORE_AUTH_KEY=<PRIVATE_64_CHARACTER_HEX_KEY>
+  SMTP_HOST=<VERIFIED_OUTGOING_MAIL_HOST>
+  SMTP_PORT=<465_FOR_TLS_OR_587_FOR_STARTTLS>
+  SMTP_USER=<AUTHORIZED_SENDER_ADDRESS>
+  SMTP_FROM=<AUTHORIZED_FROM_ADDRESS>
+  SMTP_PASS=<PRIVATE_SMTP_CREDENTIAL>
+
+Use the sole owner email approved by the application. The SMTP sender is a
+separate setting. Confirm its secure outgoing settings in Email Accounts >
+Connect Devices. Generate a new auth key only for a new setup or a planned
+rotation. Run the command privately in the activated Node environment, then
+enter the result in the panel.
+
+  node -p "require('node:crypto').randomBytes(32).toString('hex')"
+
+Keep the existing values on updates. Save settings and restart only the
+MeshCore staging app. The deployed app.cjs matches the repository entry
+point and reads the environment at startup. Public tracker access requires
+the literal value true. Set it to false and restart staging to disable
+signed-out tracker access.
+
+Database and backups
+--------------------
+Create a database only on a fresh installation. The initialization command
+refuses to overwrite an existing file and seeds six synthetic node records.
+Use the same activated Node environment and run from meshcore-stage.
+
+  node meshcore/production-cli.mjs initialize-staging "<CPANEL_HOME>/meshcore-stage-data/staging.sqlite"
+  node meshcore/production-cli.mjs backup-staging "<CPANEL_HOME>/meshcore-stage-data/staging.sqlite"
+
+For an existing installation, skip initialization and run the backup command
+against the current staging database. It writes a mode 0600 snapshot in
+meshcore-stage-data/backups and reopens it before returning its pathname.
+Schedule that command with the staging Node environment if a recurring job
+is needed. Verify that the scheduled job produces a snapshot. Test recovery
+in a separate private staging database before relying on the backups.
+
+The owner workshop also exports staging JSON, including private records and
+images. Restore only a staging export that has been reviewed. A workshop
+restore replaces the current records, clears restored visitor approvals, and
+creates a pre-restore SQLite backup. Keep exports and database copies private.
+
+Owner sign-in and visitor approvals
+----------------------------------
+Open the owner workshop, request a code for the approved owner email, and
+enter it in the browser. The code is single-use and expires after 10 minutes.
+The session lasts up to an hour. Use Sign out when finished. In a private
+browser window, the workshop redirects to sign-in while the public tracker
+opens directly. Editing controls require the owner session.
+
+Select a node in the owner workshop. In Access & history, approve the saved
+status and progress or saved measurements and runtime, then save approvals.
+Status and checklist edits clear the status/progress approval. Review and
+approve the saved values again if they should be public. In Photos, review
+each image and its caption, then choose Approve picture for the ones visitors
+should see. Check the result in a signed-out window. Visitors can view
+approved derivatives. Originals, private photos, locations, serial numbers,
+notes, purchasing, exports, and history remain owner-only.
+
+Updates and troubleshooting
+---------------------------
+Back up only the files being replaced and keep the backups private. Upload
+runtime changes to meshcore-stage/meshcore and restart only MeshCore staging.
+For an overview-only change, replace meshcore-stage/hugo/meshcore/index.html;
+the running application reads that HTML for requests. The W8FY main-branch
+deployment publishes website links separately, without installing the
+staging runtime or changing its data. Avoid updating Swap Shop during a
+MeshCore release.
+
+After an update, open both Meshcore links on w8fy.org, then follow Node Build
+Tracker on the overview. In a signed-out window, verify the public tracker and
+visitor API return HTTP 200 when enabled, the owner workshop redirects to
+sign-in, and anonymous mutation and private API requests return HTTP 401.
+An original photo URL remains inaccessible to visitors.
+
+If the tracker still redirects, verify the literal flag and app root in
+Setup Node.js App, save, restart staging, and check again in a fresh session.
+If the application returns 503, check the private Passenger logs, the Node
+version, dependency loading, the configured private paths, and file
+permissions. Avoid printing the full environment. If email delivery fails,
+check the selected sender's TLS settings, delivery records, and owner inbox.
+For proxy errors, ask Stablepoint to verify that Passenger gets the full
+/meshcore/... path and original Host header, protected responses bypass
+proxy caching, and the app is limited to one worker. The app accepts images up to
+5 MiB and restore requests up to 72 MiB. Check proxy limits when those requests
+fail. Share only non-secret symptoms and status codes.
