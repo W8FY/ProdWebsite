@@ -1,0 +1,8 @@
+<script type="module" src="/meshcore/ui/production-sign-in.mjs"></script>
+<main id="content" class="container meshcore-workshop narrow"><div class="card">
+<p class="eyebrow">Owner access</p><h2>Sign in to MeshCore</h2>
+<p class="muted">Use your approved owner email. We’ll send a one-time code to that mailbox.</p>
+<form id="request-code" class="stack"><label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label><button class="btn primary" type="submit">Send sign-in code</button></form>
+<form id="verify-code" class="stack" hidden><label>Sign-in code<input name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{8}" minlength="8" maxlength="8" required></label><button class="btn primary" type="submit">Sign in</button></form>
+<p id="status" role="status" aria-live="polite"></p><a href="/meshcore/">Return to MeshCore overview</a>
+</div></main>

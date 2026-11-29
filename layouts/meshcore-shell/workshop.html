@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="{{ .Site.LanguageCode }}">
+<head>
+  {{ partial "headers.html" . }}
+  {{ partial "custom_headers.html" . }}
+  <link rel="stylesheet" href="/meshcore/ui/workshop.css">
+  <script type="module" src="{{ (resources.Get "meshcore/menu.mjs").RelPermalink }}"></script>
+</head>
+<body class="meshcore-protected">
+<div id="all">
+  {{ partial "top.html" . }}
+  {{ partial "nav.html" . }}
+  {{ partial "breadcrumbs.html" . }}
+  <template id="meshcore-workspace"></template>
+  {{ partial "footer.html" . }}
+</div>
+</body>
+</html>

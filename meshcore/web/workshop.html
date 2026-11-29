@@ -1,0 +1,24 @@
+  <script type="module" src="/meshcore/ui/workshop.mjs"></script>
+  <main id="content" class="container meshcore-workshop">
+    <div class="intro">
+      <div>
+        <a href="/meshcore/">MeshCore overview</a>
+        <div class="eyebrow" id="access-label">Solar repeater project</div>
+        <p class="muted">Six solar repeaters, starting with the N01 pilot.</p>
+      </div>
+      <div class="actions" id="page-actions">
+        <button id="logout" class="btn" type="button">Sign out</button>
+        <button class="btn" id="print" type="button">Print</button>
+      </div>
+    </div>
+    <div class="metrics" id="metrics"></div>
+    <nav id="tabs" aria-label="Build sections"></nav>
+    <div id="selector" class="nodes" aria-label="Select a repeater"></div>
+    <p id="status" class="save-status" role="status" aria-live="polite"></p>
+    <div id="workspace" aria-busy="true"><p>Loading project…</p></div>
+    <dialog id="photo-dialog" aria-label="Enlarged node photo">
+      <form method="dialog"><button class="btn">Close photo</button></form>
+      <img id="large-photo" alt="">
+      <p id="large-caption"></p>
+    </dialog>
+  </main>
