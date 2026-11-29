@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="{{ .Site.LanguageCode }}">
+<head>
+  {{ partial "headers.html" . }}
+  {{ partial "custom_headers.html" . }}
+  <link rel="stylesheet" href="{{ (resources.Get "meshcore/overview.css").RelPermalink }}">
+  <script type="module" src="{{ (resources.Get "meshcore/menu.mjs").RelPermalink }}"></script>
+</head>
+<body>
+<div id="all">
+  {{ partial "top.html" . }}
+  {{ partial "nav.html" . }}
+  {{ partial "breadcrumbs.html" . }}
+  <main id="content" class="container meshcore-overview">
+    <div class="hero">
+      <div>
+        <h2 class="intro-heading">Off-grid messaging with MeshCore</h2>
+        <p class="lead">Learn how LoRa radios pass messages, and follow the W8FY solar repeater project from the pilot build to final placement.</p>
+        <div class="actions">
+          <a class="btn btn-template-main" href="#about">What is MeshCore?</a>
+          <a class="btn btn-default" href="#project">Explore our node project</a>
+        </div>
+      </div>
+      <section class="network" aria-labelledby="message-path">
+        <h2 class="eyebrow" id="message-path">How messages travel</h2>
+        <svg viewBox="0 0 480 300" role="img" aria-label="Two companion radios exchanging messages through a repeater">
+          <g fill="none" stroke="#83b3a4" stroke-width="2" stroke-dasharray="7 7"><path d="M95 214L240 94L385 214"/></g>
+          <g fill="none" stroke="#547f73"><circle cx="240" cy="94" r="55"/><circle cx="240" cy="94" r="74"/></g>
+          <g fill="#244f49" stroke="#9ccbb9" stroke-width="2">
+            <rect x="62" y="177" width="66" height="65" rx="12"/>
+            <rect x="352" y="177" width="66" height="65" rx="12"/>
+          </g>
+          <g stroke="#cef56b" stroke-width="4" fill="none"><path d="M81 197h28M81 209h20M371 197h28M371 209h20M240 72v38M225 110l15-22 15 22"/></g>
+          <circle cx="240" cy="69" r="5" fill="#cef56b"/>
+          <g fill="#eff7f1" font-family="Segoe UI,sans-serif" font-size="16" text-anchor="middle">
+            <text x="95" y="270">Companion radio</text><text x="240" y="151">Repeater</text><text x="385" y="270">Companion radio</text>
+          </g>
+        </svg>
+        <p>Coverage depends on terrain, antennas and placement.</p>
+      </section>
+    </div>
+    <section class="livemap" aria-labelledby="live-map-title">
+      <div class="mapheading">
+        <div>
+          <h2 id="live-map-title">Live MeshCore map</h2>
+          <p>Pan and zoom to explore Fort Wayne Mesh coverage and activity.</p>
+        </div>
+        <a class="btn btn-template-main" href="https://map.fwamesh.net/#/live" target="_blank" rel="noopener noreferrer">Open full map</a>
+      </div>
+      <iframe class="mapframe" title="Fort Wayne Mesh live network map" src="https://map.fwamesh.net/#/live"
+        loading="lazy" referrerpolicy="no-referrer" allow="fullscreen"></iframe>
+      <p class="mapfoot">Live data provided by <a href="https://map.fwamesh.net/#/live" target="_blank" rel="noopener noreferrer">FWA Mesh</a>.
+        The W8FY six-node project is in planning. If the embed fails to load, use “Open full map.”</p>
+    </section>
+    <section class="section" id="about">
+      <div class="sectionintro">
+        <h2>What is MeshCore?</h2>
+        <p>MeshCore lets compatible radios send messages using LoRa, a long-range, low-power radio technology. The radios communicate without cellular service or an internet connection.</p>
+      </div>
+      <div class="cards">
+        <article class="card"><h3>Companion radios</h3><p>A compatible radio connects you to the mesh. A client app lets you compose, send and receive messages.</p></article>
+        <article class="card"><h3>Repeaters</h3><p>Fixed radios relay messages so the mesh can reach farther. Elevated sites can improve coverage.</p></article>
+        <article class="card"><h3>Radio paths</h3><p>Terrain, obstacles and antennas affect which nodes can reach each other. The radios also need compatible settings.</p></article>
+      </div>
+    </section>
+    <section class="section" id="project">
+      <div class="sectionintro">
+        <h2>The W8FY MeshCore project</h2>
+        <p class="muted">W8FY is planning six solar repeaters. We’ll build and test N01 first, then use what we learn to guide the remaining five.</p>
+      </div>
+      <article class="project">
+        <div>
+          <h3>Solar repeater build tracker</h3>
+          <p class="muted">Authorized visitors can follow approved node progress, battery runtime estimates, build photos and final placement pictures.</p>
+          <a class="btn btn-template-main" href="{{ "meshcore/tracker/" | relURL }}">View the node build tracker</a>
+        </div>
+        <div class="stats">
+          <div class="stat"><strong>6</strong><span>Planned repeaters</span></div>
+          <div class="stat"><strong>N01</strong><span>Pilot build</span></div>
+          <div class="stat"><strong>3,000 mAh</strong><span>JLJLUP battery per node</span></div>
+          <div class="stat"><strong>3.7 V</strong><span>Nominal battery voltage</span></div>
+        </div>
+      </article>
+    </section>
+    <section class="section" aria-labelledby="project-links">
+      <h2 id="project-links">Project links</h2>
+      <div class="links">
+        <a href="{{ "meshcore/tracker/" | relURL }}">Node build tracker</a>
+        <a href="https://meshcore.io/" target="_blank" rel="noopener noreferrer">Official MeshCore website</a>
+        <a href="https://docs.meshcore.io/faq/" target="_blank" rel="noopener noreferrer">MeshCore documentation</a>
+      </div>
+    </section>
+  </main>
+  {{ partial "footer.html" . }}
+</div>
+</body>
+</html>

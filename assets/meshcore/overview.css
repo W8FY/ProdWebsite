@@ -1,0 +1,99 @@
+.meshcore-overview {
+  --meshcore-ink: #172536;
+  --meshcore-muted: #526171;
+  --meshcore-navy: #071f43;
+  --meshcore-line: #d6dce4;
+  color: var(--meshcore-ink);
+  font-size: 17px;
+  line-height: 1.65;
+  padding-bottom: 38px;
+}
+
+.meshcore-overview h2 {
+  color: var(--meshcore-navy);
+  font-size: 25px;
+  line-height: 1.25;
+  margin: 0 0 16px;
+}
+
+.meshcore-overview h3 {
+  color: var(--meshcore-navy);
+  font-size: 19px;
+  margin: 0 0 8px;
+}
+
+.meshcore-overview .hero,
+.meshcore-overview .project {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 30px;
+  align-items: center;
+}
+
+.meshcore-overview .hero { padding: 10px 0 28px; }
+.meshcore-overview .intro-heading { font-size: clamp(26px, 4vw, 39px); }
+.meshcore-overview .actions,
+.meshcore-overview .links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+}
+
+.meshcore-overview .btn { white-space: normal; }
+.meshcore-overview .network {
+  background: var(--meshcore-navy);
+  border: 1px solid var(--meshcore-navy);
+  border-top: 5px solid #c3192b;
+  border-radius: 8px;
+  padding: 22px;
+}
+
+.meshcore-overview .network h2 { color: white; font-size: 19px; margin: 0; }
+.meshcore-overview .network svg { display: block; width: 100%; height: auto; }
+.meshcore-overview .network p { color: #d8e3ef; font-size: 14px; margin: 0; }
+.meshcore-overview .section { padding: 28px 0; border-top: 1px solid var(--meshcore-line); }
+.meshcore-overview .sectionintro { max-width: 760px; }
+.meshcore-overview .muted,
+.meshcore-overview .card p { color: var(--meshcore-muted); }
+.meshcore-overview .card p,
+.meshcore-overview .mapheading p { margin: 0; }
+.meshcore-overview .cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.meshcore-overview .card,
+.meshcore-overview .project {
+  background: #f3f5f8;
+  border: 1px solid var(--meshcore-line);
+  border-radius: 8px;
+  padding: 20px;
+}
+
+.meshcore-overview .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.meshcore-overview .stat { background: white; border-radius: 6px; padding: 12px; }
+.meshcore-overview .stat strong { display: block; color: var(--meshcore-navy); font-size: 22px; }
+.meshcore-overview .stat span { color: var(--meshcore-muted); font-size: 14px; }
+.meshcore-overview .livemap { margin-bottom: 30px; border: 1px solid var(--meshcore-line); border-radius: 8px; overflow: hidden; }
+.meshcore-overview .mapheading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 20px;
+}
+
+.meshcore-overview .mapheading h2 { margin: 0 0 6px; }
+.meshcore-overview .mapframe { display: block; width: 100%; height: 580px; border: 0; border-top: 1px solid var(--meshcore-line); background: #eef2f6; }
+.meshcore-overview .mapfoot { margin: 0; padding: 12px 20px; color: var(--meshcore-muted); font-size: 14px; }
+
+@media (max-width: 767px) {
+  .meshcore-overview .hero,
+  .meshcore-overview .project,
+  .meshcore-overview .cards { grid-template-columns: 1fr; gap: 16px; }
+  .meshcore-overview .mapframe { height: 480px; }
+}
