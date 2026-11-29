@@ -65,9 +65,9 @@ try {
   const topMenu = tab => tab.locator('#navigation .site-nav > li > a')
   const homeMenu = await topMenu(page).allTextContents()
   assert.ok(homeMenu.length > 2)
-  const trackerUrl = 'https://meshcore-stage.w8fy.org/meshcore/tracker/'
-  assert.equal(await page.getByRole('link', { name: 'Node Build Tracker', exact: true }).getAttribute('href'), trackerUrl)
-  assert.equal(await page.getByRole('link', { name: 'Node Tracker', exact: true }).getAttribute('href'), trackerUrl)
+  const informationUrl = 'https://meshcore-stage.w8fy.org/meshcore/'
+  assert.equal(await page.locator('.homepage-hero').getByRole('link', { name: 'Meshcore', exact: true }).getAttribute('href'), informationUrl)
+  assert.equal(await page.locator('#navigation').getByRole('link', { name: 'Meshcore', exact: true }).getAttribute('href'), informationUrl)
   await page.goto(origin + '/meshcore/')
   await page.getByRole('heading', { name: 'What is MeshCore?' }).waitFor()
   assert.deepEqual(await topMenu(page).allTextContents(), homeMenu)
@@ -77,7 +77,9 @@ try {
   assert.equal(await page.locator('iframe').getAttribute('src'), 'https://map.fwamesh.net/#/live')
   assert.equal(await page.getByRole('link', { name: 'Open full map' }).getAttribute('target'), '_blank')
   assert.equal(await page.getByRole('link', { name: 'Home', exact: true }).getAttribute('href'), '/')
-  await page.getByRole('link', { name: 'View the node build tracker' }).click()
+  const trackerLink = page.locator('#project').getByRole('link', { name: 'Node Build Tracker', exact: true })
+  assert.equal(await trackerLink.getAttribute('href'), '/meshcore/tracker/')
+  await trackerLink.click()
   await page.getByRole('heading', { name: 'Sign in to the node tracker' }).waitFor()
   await page.goto(origin + '/admin')
   const signIn = async (tab, id) => {
@@ -135,7 +137,7 @@ try {
   await mobile.goto(origin + '/meshcore/')
   if (bootstrap) assert.equal(await mobile.evaluate(() => document.documentElement.scrollWidth), 390)
   assert.equal(Math.round((await mobile.locator('iframe').boundingBox()).height), 480)
-  await mobile.getByRole('link', { name: 'View the node build tracker' }).click()
+  await mobile.locator('#project').getByRole('link', { name: 'Node Build Tracker', exact: true }).click()
   await signIn(mobile, 'visitor')
   assert.deepEqual(await topMenu(mobile).allTextContents(), homeMenu)
   if (bootstrap) assert.equal(await mobile.locator('#navigation').isHidden(), true)

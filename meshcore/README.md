@@ -1,6 +1,6 @@
 # W8FY MeshCore local review
 
-Revision 0.8 of the handoff drives the overview, six-node tracker and owner workshop. The normal W8FY Hugo build links to the hosted public tracker from the homepage and main menu. The MeshCore overview and workshop shell remain drafts for the private staging build. The Node application is deployed separately from Hugo.
+Revision 0.8 of the handoff drives the overview, six-node tracker and owner workshop. The normal W8FY Hugo build links from the homepage and main menu to the hosted MeshCore overview, which links to the public tracker. The MeshCore overview and workshop shell remain drafts for the private staging build. The Node application is deployed separately from Hugo.
 
 ## Run the review
 

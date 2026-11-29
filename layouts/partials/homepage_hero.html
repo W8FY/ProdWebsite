@@ -9,8 +9,8 @@
         <a class="homepage-hero-button primary" href="{{ "/app/" | relURL }}">Join the Club</a>
         <a class="homepage-hero-button" href="{{ "/meeting-info/" | relURL }}">Meeting Info</a>
         <a class="homepage-hero-button" href="{{ "/repeaters/" | relURL }}">Repeaters</a>
-        {{ range where .Site.Menus.main "Identifier" "menu.node-tracker" }}
-          <a class="homepage-hero-button" href="{{ .URL }}">Node Build Tracker</a>
+        {{ range where .Site.Menus.main "Identifier" "menu.meshcore" }}
+          <a class="homepage-hero-button" href="{{ .URL }}">{{ .Name }}</a>
         {{ end }}
       </div>
     </div>

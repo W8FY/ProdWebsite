@@ -34,9 +34,9 @@ pluralizelisttitles = false
     weight     = 5
 
 [[menu.main]]
-    name       = "Node Tracker"
-    identifier = "menu.node-tracker"
-    url        = "https://meshcore-stage.w8fy.org/meshcore/tracker/"
+    name       = "Meshcore"
+    identifier = "menu.meshcore"
+    url        = "https://meshcore-stage.w8fy.org/meshcore/"
     weight     = 6
 
 [[menu.main]]
