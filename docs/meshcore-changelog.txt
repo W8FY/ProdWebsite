@@ -1,0 +1,33 @@
+W8FY MeshCore changelog
+
+2026-11-29
+----------
+- PR #2 (e45cd7b) published the MeshCore source, Hugo templates and assets,
+  staging and production runbooks, public tracker, and navigation fixes.
+  Signed-out visitors can see approved node status, progress, runtime, and
+  photo derivatives. Editing and private records require the owner session.
+  The staging logo, club menu, footer, and contact links lead to w8fy.org.
+  MeshCore overview, tracker, and owner sign-in links stay on staging.
+- PR #3 (7fed917) renamed both live entry points to Meshcore and redirected
+  them to the staging information page. The information page's prominent
+  Node Build Tracker button opens the public tracker. The original overview
+  was backed up privately before replacing its HTML.
+- The live website deployments for PRs #2 and #3 succeeded. Signed-out
+  browser checks followed both live links through to the tracker. Six
+  approved node summaries and an approved photo derivative were visible.
+  The original image stayed private. The owner workshop required sign-in,
+  and signed-out edit, upload, restore, and private API requests returned
+  HTTP 401. Swap Shop's live health check passed.
+- Reconciled the local branch with GitHub main and recorded the working
+  staging setup in docs/meshcore-cpanel-setup.txt. The guide is repository
+  documentation and has no public website link or download.
+- Confirmed the deployed startup uses the repository's app.cjs with public
+  viewing enabled by the staging environment. The older startup alternative
+  that defaulted public viewing on remains a local troubleshooting artifact.
+
+Review and deployment records
+-----------------------------
+PR #2: https://github.com/W8FY/ProdWebsite/pull/2
+PR #2 deployment: https://github.com/W8FY/ProdWebsite/actions/runs/46302814152
+PR #3: https://github.com/W8FY/ProdWebsite/pull/3
+PR #3 deployment: https://github.com/W8FY/ProdWebsite/actions/runs/46305517453
