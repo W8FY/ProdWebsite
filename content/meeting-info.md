@@ -17,17 +17,34 @@ For those who cannot attend in person, we offer a **Zoom option** to join the me
 
 ---
 
-## 🗓️ Upcoming Meeting Dates — 2025
+## 🗓️ Upcoming Meeting Dates — 2027
 
-**Meetings are the 1st and 3rd Saturday of each month at 8:00 PM.**
+**Meetings are the 1st and 3rd Saturday of each month at 8:00 PM Eastern Time.**
 
-- **July:** July 5 and July 19
-- **August:** August 2 and August 16
-- **September:** September 6 and September 20
-- **October:** October 4 and October 18
-- **November:** November 1 and November 15
-- **December:** December 6 and December 20
+- **January:** January 2\* and January 16\*
+- **February:** February 6 and February 20
+- **March:** March 6 and March 20
+- **April:** April 3 and April 17
+- **May:** May 1 and May 15
+- **June:** June 5 and June 19\*
+- **July:** July 3\* and July 17\*\*
+- **August:** August 7 and August 21
+- **September:** September 4\* and September 18
+- **October:** October 2 and October 16
+- **November:** November 6 and November 20
+- **December:** December 4 and December 18
 
+### Special Meeting Notices
+
+\* Holiday or holiday weekend. Please check the club's
+Facebook page for any changes to the meeting schedule.
+
+\*\* The July 17 meeting is scheduled for the evening
+before the July 18, 2027 W8FY Anniversary Hamfest.
+Meeting arrangements may be adjusted to accommodate
+Hamfest preparations.
+
+All meeting dates are subject to change.
 
 ---
 
