@@ -1,6 +1,6 @@
 ---
 title: "License Exams"
-date: 2026-11-15
+date: 2026-12-22
 draft: false
 description: "Amateur radio license exam information for Technician, General, and Extra class applicants near Van Wert, Ohio."
 keywords: ["ham radio license exam", "Van Wert amateur radio exam", "FCC amateur radio license"]
@@ -12,15 +12,34 @@ Interested in getting your amateur radio license or upgrading to a higher class?
 
 ---
 
-## 📅 Upcoming Exam Dates
+## 📅 Upcoming In-Person Exams
 
-Please reach out to confirm the next available session or to request an individual appointment.
+All times are Eastern. Select a date to open the session on HamStudy, then choose **Register**.
 
-> **December 12, 2026: 12:00–1:00 p.m.**
+### Lima Red Cross
 
-Testing will be held at the Red Cross in Lima. Walk-ins are welcome. Please obtain your FCC Registration Number (FRN) before arriving; this is required for testing and would be appreciated.
+610 S. Collett St., Lima, OH 45805
 
-- **Location:** [610 South Collett, Lima, Ohio](https://www.google.com/maps/search/?api=1&query=610+South+Collett+Lima+Ohio)
+**Saturdays, 11 a.m. to noon**
+
+- [January 2, 2027](https://hamstudy.org/sessions/6b20aa325996b2556c9dd6f0/1)
+- [February 6, 2027](https://hamstudy.org/sessions/6b20aa5cca4cf105eb2f8c8b/1)
+- [March 6, 2027](https://hamstudy.org/sessions/6b20aa84d3a4926df0ddfacd/1)
+- [April 3, 2027](https://hamstudy.org/sessions/6b20aa9dca4cf17c7f2f8e9e/1)
+- [May 1, 2027](https://hamstudy.org/sessions/6b20aab6fe151a4a3216b511/1)
+- [June 5, 2027](https://hamstudy.org/sessions/6b20aad6d3a492f426ddfde7/1)
+
+**Please register in advance.** We cancel a Lima session if no one has registered by 9 p.m. the night before. Walk-ins are welcome if the session goes ahead.
+
+### Van Wert Hamfest
+
+Van Wert County Fairgrounds, 1055 S. Washington St., Van Wert, OH 45891
+
+**[Sunday, July 18, 2027](https://hamstudy.org/sessions/6ab16be159816c4756320db9/1), 9 to 11 a.m.**
+
+### Before You Register
+
+Have your FCC Registration Number (FRN) and email address ready. Enter your name exactly as it appears on your ID. If paying in cash, bring exactly $15. We cannot make change.
 
 ---
 
@@ -50,22 +69,16 @@ Not sure where to begin? Check out these resources:
 
 ---
 
-## 📍 Location
+## 📍 Other Exam Locations
 
-Exam sessions may be held at the following locations. The next scheduled session is at the Red Cross in Lima.
-
-**Van Wert County Emergency Management Office**  
-1220 Lincoln Highway  
-Van Wert, Ohio 45891
-
----
-**Red Cross Lima Ohio after the NWOH radio club meeting**   
-610 South Collett  
-Lima, Ohio 45805
+We may also hold exams at the Van Wert County Emergency Management Office, 1220 Lincoln Highway, Van Wert, OH 45891. Please confirm the location with the Lead VE before traveling.
 
 ## 📩 Questions or Ready to Sign Up?
 
-Contact us at [ka8zge@w8fy.org](mailto:ka8zge@w8fy.org) or 419-771-2061 call or text, to pre-register or ask questions. Walk-ins are welcome, but pre-registration is appreciated.
+For help with registration, questions, or an individual appointment, contact **David Freels, KA8ZGE, Lead Volunteer Examiner**.
+
+- Email [ka8zge@w8fy.org](mailto:ka8zge@w8fy.org)
+- Call or text [419-771-2061](tel:+14197712061)
 
 ---
 
